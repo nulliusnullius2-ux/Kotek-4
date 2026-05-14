@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>CAT_DANCE.exe</title>
+
+<style>
+
+html,body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:black;
+    font-family:Consolas,monospace;
+    height:100%;
+    color:#00ff66;
+}
+
+/* TERMINAL */
+
+#terminal{
+    position:absolute;
+    left:0;
+    top:0;
+    width:38%;
+    height:100%;
+    overflow:hidden;
+    padding:12px;
+    box-sizing:border-box;
+    border-right:1px solid #00ff66;
+    font-size:12px;
+    line-height:14px;
+    text-shadow:0 0 5px #00ff66;
+}
+
+/* CAT */
+
+#catArea{
+    position:absolute;
+    right:0;
+    top:0;
+    width:62%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#cat{
+    white-space:pre;
+    font-size:44px;
+    line-height:44px;
+    color:#00ff66;
+
+    text-shadow:
+    0 0 5px #00ff66,
+    0 0 10px #00ff66,
+    0 0 20px #00ff66,
+    0 0 40px #00ff66,
+    0 0 70px #00ff66;
+
+    transform-origin:center;
+    transition:transform 0.12s linear;
+}
+
+#hacked{
+    margin-top:30px;
+    font-size:55px;
+    letter-spacing:6px;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66,
+    0 0 40px #00ff66;
+
+    animation:flash 1s infinite;
+}
+
+@keyframes flash{
+    0%{opacity:1;}
+    50%{opacity:0.35;}
+    100%{opacity:1;}
+}
+
+#warning{
+    position:fixed;
+    bottom:10px;
+    right:15px;
+    font-size:13px;
+    opacity:0.7;
+}
+
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<div id="catArea">
+
+<pre id="cat"></pre>
+
+<div id="hacked">You ∆®€ #∆Cked</div>
+
+</div>
+
+<div id="warning">
+SIMULATION MODE ENABLED
+</div>
+
+<script>
+
+/* =========================
+   TERMINAL
+========================= */
+
+const terminal = document.getElementById("terminal");
+
+const logs = [
+
+"Injecting runtime sequence...",
+"Loading CAT_DANCE.exe...",
+"Compiling movement engine...",
+"Streaming neural packets...",
+"Opening symbolic tunnel...",
+"Uploading fake payload...",
+"Synchronizing matrix nodes...",
+"Decrypting binary fragments...",
+"Executing feline renderer...",
+"Allocating dance memory...",
+"Processing motion vectors...",
+"Launching terminal override...",
+"Streaming encrypted blocks...",
+"Injecting visual corruption...",
+"Rendering fake infection...",
+"Opening animation thread...",
+"Executing dance protocol...",
+"Activating terminal flood...",
+"Synchronizing movement AI..."
+];
+
+function randomHex(len){
+
+    const chars="ABCDEF0123456789";
+
+    let out="";
+
+    for(let i=0;i<len;i++){
+
+        out += chars[Math.floor(Math.random()*chars.length)];
+    }
+
+    return out;
+}
+
+function addLog(){
+
+    const log =
+    "[" + new Date().toLocaleTimeString() + "] "
+    + logs[Math.floor(Math.random()*logs.length)]
+    + " 0x" + randomHex(42);
+
+    terminal.innerHTML += log + "<br>";
+
+    terminal.scrollTop = terminal.scrollHeight;
+
+    if(terminal.innerHTML.length > 120000){
+
+        terminal.innerHTML =
+        terminal.innerHTML.slice(-90000);
+    }
+}
+
+setInterval(addLog,35);
+
+/* =========================
+   CAT WITH MOVING PAWS
+========================= */
+
+const cat = document.getElementById("cat");
+
+const frames = [
+
+String.raw`
+ /\___/\\
+(  o o  )
+ /  ^  \\
+/|     |\\
+/_|___|_\\
+  /   \\
+`,
+
+String.raw`
+ /\___/\\
+(  ^ ^  )
+\\  ^  /
+ \\|   |/
+  /| |\\
+ /_| |_\\
+`,
+
+String.raw`
+ /\___/\\
+( >   < )
+ /  ~  \\
+\\|     |/
+ /_|___|_\\
+   / \\
+`,
+
+String.raw`
+ /\___/\\
+(  o_o  )
+\\  v  /
+ /|   |\\
+  /   \\
+ /_| |_\\
+`,
+
+String.raw`
+ /\___/\\
+(  ^o^  )
+ /  ^  \\
+\\|     |/
+  /| |\\
+ /_| |_\\
+`,
+
+String.raw`
+ /\___/\\
+(  -.-  )
+\\  -  /
+ /|   |\\
+/_|___|_\\
+  /   \\
+`
+
+];
+
+let frame = 0;
+
+function dance(){
+
+    cat.textContent = frames[frame];
+
+    const t = Date.now()/260;
+
+    // 💃 ruch całego kota
+
+    const moveX =
+    Math.sin(t)*75;
+
+    const moveY =
+    Math.cos(t*1.3)*35;
+
+    const rotate =
+    Math.sin(t*1.2)*15;
+
+    const scaleX =
+    1 + Math.sin(t*1.7)*0.12;
+
+    const scaleY =
+    1 + Math.cos(t*1.7)*0.12;
+
+    const skewX =
+    Math.sin(t)*4;
+
+    const skewY =
+    Math.cos(t)*3;
+
+    cat.style.transform = `
+    translate(${moveX}px,${moveY}px)
+    rotate(${rotate}deg)
+    scale(${scaleX},${scaleY})
+    skew(${skewX}deg,${skewY}deg)
+    `;
+
+    frame++;
+
+    if(frame >= frames.length){
+
+        frame = 0;
+    }
+}
+
+setInterval(dance,150);
+
+/* =========================
+   SCREEN SHAKE
+========================= */
+
+setInterval(()=>{
+
+    const x =
+    (Math.random()-0.5)*0.8;
+
+    const y =
+    (Math.random()-0.5)*0.8;
+
+    document.body.style.transform =
+    `translate(${x}px,${y}px)`;
+
+},90);
+
+</script>
+
+</body>
+</html>
